@@ -1,6 +1,8 @@
 # m6Aiso-RNA004
 
-m6Aiso-RNA004 is a convolutional neural network (CNN)-based model designed for the detection of m6A modifications from nanopore direct RNA sequencing data generated using the SQK-RNA004 kit. The model is developed by leveraging endogenously labeled m6A-modified signals and a semi-supervised framework.
+m6Aiso-RNA004 is a convolutional neural network (CNN)-based model developed for detecting m6A modifications from nanopore direct RNA sequencing data generated using the SQK-RNA004 kit. The model leverages endogenously labeled m6A signals within a semi-supervised learning framework to improve detection accuracy.
+
+For the version of m6Aiso designed for the RNA002 kit, please refer to: https://github.com/SYSU-Wang-LAB/m6Aiso.
 
 
 # Running m6Aiso-RNA004
