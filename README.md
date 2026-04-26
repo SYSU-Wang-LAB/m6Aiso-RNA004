@@ -116,7 +116,7 @@ The double cutoffs 0.9 and 0.1 are recommended. A sites within a read is conside
 
 # Getting help
 
-We appreciate your feedback and questions! You can report any errors or suggestions related to m6Aiso-RNA004 as an issue on [github](https://github.com/Jinkai-Wang-Lab-epitranscriptomics/m6Aiso-RNA004/issues).
+We appreciate your feedback and questions! You can report any errors or suggestions related to m6Aiso-RNA004 as an issue on https://github.com/SYSU-Wang-LAB/m6Aiso-RNA004/issues.
 
 # Contacts
 
@@ -127,7 +127,9 @@ Zhijun Ren: renzhj7@mail.sysu.edu.cn
 # Citing m6Aiso
 
 If you use m6Aiso in your research, please cite:
-"Wenbing Guo, Zhijun Ren, Xiang Huang, Jiayin Liu, Jingwen Shao, Xiaojun Ma, Chuanchuan Wei, Yixian Cun, Jialiang He, Jie Zhang, Zehong Wu, Yang Guo, Zijun Zhang, Zhengming Feng, Jianbo He, Jinkai Wang, Single-molecule m6A detection empowered by endogenous labeling unveils complexities across RNA isoforms, Molecular Cell, 2025 Mar 20;85(6):1233-1246.e7." (doi: "https://doi.org/10.1016/j.molcel.2025.01.014").
+"Wenbing Guo, Zhijun Ren, Xiang Huang, Jiayin Liu, Jingwen Shao, Xiaojun Ma, Chuanchuan Wei, Yixian Cun, Jialiang He, Jie Zhang, Zehong Wu, Yang Guo, Zijun Zhang, Zhengming Feng, Jianbo He, Jinkai Wang, Single-molecule m6A detection empowered by endogenous labeling unveils complexities across RNA isoforms, Molecular Cell, 2025 Mar 20;85(6):1233-1246.e7." (doi: "https://doi.org/10.1016/j.molcel.2025.01.014
+        
+        ").
 
 
 # Contributors
