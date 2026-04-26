@@ -90,13 +90,13 @@ To avoid memory overflow, split the eventalign and TSV files by chromosome
     done
 ```   
 
-The <annotation.table> contains 11 columns, formatted as follows:
+The <annotation.table> contains 11 columns, as follows:
 | trans_id | chrom | strand | trans_start | trans_end | cds_start | cds_end | exon_num | exon_start | exon_end | gene_id | gene_name | gene_type |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
 | ENST00000456328.2 | chr1 | + | 11869 | 14409 | 11869 | 14409 | 3 | 11869,12613,13221 | 12227,12721,14409 | ENSG00000223972.5 | DDX11L1 | lncRNA |
 | ENST00000450305.2 | chr1 | + | 12010 | 13670 | 12010 | 13670 | 6 | 12010,12179,12613,12975,13221,13453 | 12057,12227,12697,13052,13374,13670 | ENSG00000223972.5 | DDX11L1 | transcribed_unprocessed_pseudogene |
 
-The <annotation.GenePred> contaiins 10 columns, formatted as follows:
+The <annotation.GenePred> contains 10 columns, as follows:
 | trans_id | chrom | strand | trans_start | trans_end | cds_start | cds_end | exon_num | exon_start | exon_end |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | ENST00000456328.2 | chr1 | + | 11868 | 14409 | 14409 | 14409 | 3 | 11868,12612,13220 | 12227,12721,14409 |
@@ -128,6 +128,8 @@ Zhijun Ren: renzhj7@mail.sysu.edu.cn
 
 If you use m6Aiso in your research, please cite:
 "Wenbing Guo, Zhijun Ren, Xiang Huang, Jiayin Liu, Jingwen Shao, Xiaojun Ma, Chuanchuan Wei, Yixian Cun, Jialiang He, Jie Zhang, Zehong Wu, Yang Guo, Zijun Zhang, Zhengming Feng, Jianbo He, Jinkai Wang, Single-molecule m6A detection empowered by endogenous labeling unveils complexities across RNA isoforms, Molecular Cell, 2025 Mar 20;85(6):1233-1246.e7." (doi: "https://doi.org/10.1016/j.molcel.2025.01.014
+        
+        
         
         ").
 
