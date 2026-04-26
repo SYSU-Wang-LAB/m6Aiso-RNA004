@@ -23,13 +23,14 @@ m6Aiso-RNA004 requires Python 3.7 or later and is designed to be executed direct
 
 ## 1. Basecalling (skip if Pod5 files are already basecalled)
 The Pod5 files were basecalling by Dorado tools.
+```   
     dorado basecaller <model> <Pod5_dir> 
                     --emit-moves
                     --emit-sam
                     --mm2-opts "-k 15 -w 10 --secondary=no"
                     -x cuda:0 
                     --reference <transcriptome.fa> > <call.bam>
-                    
+```              
 
 ## 2. Eventalign alignment with uncalled
 m6Aiso-RNA004 builds on the output of the uncalled4 align function, which segments continuous ionic current signals from each read into 9-mer events and assigns corresponding transcriptome coordinates. In addition, m6Aiso-RNA004 requires TSV-formatted input files converted from SAM/BAM alignment files.
