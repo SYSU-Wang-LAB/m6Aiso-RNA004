@@ -42,7 +42,7 @@ m6Aiso-RNA004 builds on the output of the uncalled4 align function, which segmen
                     --kmer-shift 5
                     --tsv-cols tw.current,dtw.current_sd,dtw.dwell
                     --bam-in <call.bam>
-                    --eventalign-out - | pigz > <eventalign.tsv.gzip>
+                    --eventalign-out - | pigz > <eventalign.tsv.gz>
 
     java -jar ~/sam2tsv.jar -R <transcriptome.fa> <call.bam> | gzip > <callbam.tsv.gz>
 ```
@@ -50,65 +50,59 @@ m6Aiso-RNA004 builds on the output of the uncalled4 align function, which segmen
 
 
 ## 3. Data preparation
-To avoid memory overflow, split the eventalign and TSV files by chromosome
+Maps transcript IDs in Eventalign data to chromosomes using GTF annotations.
 ```
-    # Split the large eventalign files
-    for chr in chr{1..22} chrX chrY chrM; do
-        python ./Eventalign_split_by_chrom.py
-            --input_signal_filename <eventalign.tsv.gz>
-            --chrom "$chr"
-            --header True
-            --output_signal_filename <eventalign.${chr}.tsv.gz>
-    done
+   python Eventalign_genome_anno.py \
+       --input <eventalign.tsv.gz> \
+       --gtf <gtf_file> \
+       --output <eventalign.annotated.tsv.gz> \
+       --header True \
+       --threads 8 \
+       --level 1 \
+       --buffer 1024 \
+       --progress 30
 
+   gtfToGenePred <gtf_file> <gtf.annotation.GenePred>
 
-    # Extract features for the 9-mers centered at DRACH motifs, as well as the features from two-base-pair flanking
-    for chr in chr{1..22} chrX chrY chrM; do
-        python ./Eventalign_to_signal.py
-            --event_filename <eventalign.${chr}.tsv.gz>
-            --signal_filename <eventalign.${chr}.extend.tsv.gz>
-            --fasta_filename <genome.fa>
-            --gtf_filename <annotation.GenePred>
-            --signal_extend_length 2
-            --sample_select_length 5
-    done
+# Extract features for the 9-mers centered at DRACH motifs, as well as the features from two-base-pair flanking
+    python Eventalign_extract_current_feature.py \
+       --input <eventalign.annotated.tsv.gz> \
+       --output <eventalign.features.tsv.gz> \
+       --fasta <genome.fa> \
+       --genepred <gtf.annotation.GenePred> \
+       --cache 64 \
+       --batch 4096
 
-    #  Split the TSV alignment file by chromosome
-    for chr in chr{1..22} chrX chrY chrM; do
-        python ./bam_convert_to_sequence.py
-            --bam_filename <callbam.tsv.gz>
-            --bam_convert_filename <callbam.${chr}.tsv.gz>
-            --annotation_filename <annotation.table>
-    done
-
+    #  Converts per-base sam2tsv alignments into read-level records grouped by transcript.
+    python Sam2tsv_to_sequence.py \
+       --input <callbam.tsv.gz> \
+       --output <sam2tsv_sequence.tsv.gz>
+    
     # Combine the extracted signal features with the corresponding read sequences
-    for chr in chr{1..22} chrX chrY chrM; do
-        python ./Eventalign_to_sequence.py
-            --signal_filename <eventalign.${chr}.extend.tsv.gz>
-            --bam_convert_filename <callbam.${chr}.tsv.gz>
-            --output_filename <extra_info.${chr}.gz
-    done
+    mkdir -p ./tmp
+
+    python Eventalign_join_sequence.py \
+       --signal <eventalign.features.tsv.gz> \
+       --align <sam2tsv_sequence.tsv.gz> \
+       --output <extra_info.tsv.gz> \
+       --tmpdir ./tmp \
+       --cache 128 \
+       --level 1
 ```   
-
-The <annotation.table> contains 11 columns, as follows:
-| trans_id | chrom | strand | trans_start | trans_end | cds_start | cds_end | exon_num | exon_start | exon_end | gene_id | gene_name | gene_type |
-| :--- | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| ENST00000456328.2 | chr1 | + | 11869 | 14409 | 11869 | 14409 | 3 | 11869,12613,13221 | 12227,12721,14409 | ENSG00000223972.5 | DDX11L1 | lncRNA |
-| ENST00000450305.2 | chr1 | + | 12010 | 13670 | 12010 | 13670 | 6 | 12010,12179,12613,12975,13221,13453 | 12057,12227,12697,13052,13374,13670 | ENSG00000223972.5 | DDX11L1 | transcribed_unprocessed_pseudogene |
-
-The <annotation.GenePred> contains 10 columns, as follows:
-| trans_id | chrom | strand | trans_start | trans_end | cds_start | cds_end | exon_num | exon_start | exon_end |
-| :--- | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| ENST00000456328.2 | chr1 | + | 11868 | 14409 | 14409 | 14409 | 3 | 11868,12612,13220 | 12227,12721,14409 |
-| ENST00000450305.2 | chr1 | + | 12009 | 13670 | 13670 | 13670 | 6 | 12009,12178,12612,12974,13220,13452 | 12057,12227,12697,13052,13374,13670 |
-
 
 ## 4. m6A prediction
 ```
-    python Multi_Modification_Using.py
-        --model_path ./model/   
-        --signal_filename <extra_info.chr${$chr}.gz
-        --pred_result_filename <molecular_m6A_prob.txt>
+    python m6Aiso_predict.py \
+        --model ./models/ \
+        --code ./scripts/ \
+        --input <extra_info.tsv.gz> \
+        --multi True \
+        --output <predict_results.tsv> \
+        --expect 18 \
+        --batch 1024 \
+        --writers 2 \
+        --device cuda:0 \
+        --stats
 ```
 
 The double cutoffs 0.9 and 0.1 are recommended. A sites within a read is considered as modified if its predicted modification probability exceeds 0.9, and it is considered as unmodified if the predicted modification probability is below 0.1.
