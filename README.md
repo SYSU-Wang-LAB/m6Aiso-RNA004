@@ -50,8 +50,9 @@ m6Aiso-RNA004 builds on the output of the uncalled4 align function, which segmen
 
 
 ## 3. Data preparation
+
+Maps transcript IDs in Eventalign data to chromosomes using GTF annotations.
 ```
-# Maps transcript IDs in Eventalign data to chromosomes using GTF annotations.
    python Eventalign_genome_anno.py \
        --input <eventalign.tsv.gz> \
        --gtf <gtf_file> \
@@ -63,8 +64,9 @@ m6Aiso-RNA004 builds on the output of the uncalled4 align function, which segmen
        --progress 30
 
    gtfToGenePred <gtf_file> <gtf.annotation.GenePred>
-
-# Extract features for the 9-mers centered at DRACH motifs, as well as the features from two-base-pair flanking
+```
+Extract features for the 9-mers centered at DRACH motifs, as well as the features from two-base-pair flanking
+```
     python Eventalign_extract_current_feature.py \
        --input <eventalign.annotated.tsv.gz> \
        --output <eventalign.features.tsv.gz> \
@@ -72,13 +74,16 @@ m6Aiso-RNA004 builds on the output of the uncalled4 align function, which segmen
        --genepred <gtf.annotation.GenePred> \
        --cache 64 \
        --batch 4096
-
-#  Converts per-base sam2tsv alignments into read-level records grouped by transcript.
+```
+Converts per-base sam2tsv alignments into read-level records grouped by transcript.
+```
     python Sam2tsv_to_sequence.py \
        --input <callbam.tsv.gz> \
        --output <sam2tsv_sequence.tsv.gz>
-    
-# Combine the extracted signal features with the corresponding read sequences
+```
+
+Combine the extracted signal features with the corresponding read sequences
+```
     mkdir -p ./tmp
 
     python Eventalign_join_sequence.py \
